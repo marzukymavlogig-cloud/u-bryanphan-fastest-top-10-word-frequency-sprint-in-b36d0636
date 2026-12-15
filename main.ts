@@ -20,10 +20,14 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
 // Grading: the only file in /input is <id>.in, answer goes to
-// /output/<id>.out. Optional argv paths exist only for local testing.
-const inPath = process.argv[2] ?? '/input/' + readdirSync('/input')[0];
+// /output/<id>.out. The MAKEFUN_*_DIR fallbacks are for the kit's local
+// process driver, which mounts nothing; optional argv paths exist only
+// for manual local testing.
+const inDir = process.env.MAKEFUN_INPUT_DIR ?? '/input';
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const inPath = process.argv[2] ?? inDir + '/' + readdirSync(inDir)[0];
 const outPath = process.argv[3] ??
-  '/output/' + inPath.slice(inPath.lastIndexOf('/') + 1).replace(/\.in$/, '.out');
+  outDir + '/' + inPath.slice(inPath.lastIndexOf('/') + 1).replace(/\.in$/, '.out');
 
 const buf = readFileSync(inPath);
 const n = buf.length;
